@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Estudiantes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header del proyecto -->
+        <div class="header">
+            <h1>🎓 Sistema de Gestión de Estudiantes</h1>
+            <p>Práctica integral de JavaScript - Programación Orientada a Objetos</p>
+        </div>
+
+        <!-- Sección de estadísticas -->
+        <div class="stats" id="statsContainer">
+            <div class="stat-card">
+                <div class="stat-number" id="totalStudents">0</div>
+                <div>Total Estudiantes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="avgGrade">0</div>
+                <div>Promedio General</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="topStudents">0</div>
+                <div>Estudiantes Destacados (A)</div>
+            </div>
+        </div>
+
+        <!-- Contenido principal con grid -->
+        <div class="main-content">
+            <!-- Formulario para agregar estudiantes -->
+            <div class="form-section">
+                <h2>➕ Agregar Estudiante</h2>
+                <form id="studentForm">
+                    <div class="form-group">
+                        <label for="name">Nombre Completo:</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age">Edad:</label>
+                        <input type="number" id="age" min="15" max="100" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="course">Curso:</label>
+                        <select id="course" required>
+                            <option value="">Seleccionar curso</option>
+                            <option value="JavaScript Básico">JavaScript Básico</option>
+                            <option value="JavaScript Avanzado">JavaScript Avanzado</option>
+                            <option value="React">React</option>
+                            <option value="Node.js">Node.js</option>
+                            <option value="Python">Python</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="grade">Calificación (0-100):</label>
+                        <input type="number" id="grade" min="0" max="100" required>
+                    </div>
+                    
+                    <button type="submit" class="btn">Agregar Estudiante</button>
+                    <button type="button" class="btn" onclick="generateRandomStudent()">
+                        Generar Estudiante Aleatorio
+                    </button>
+                </form>
+            </div>
+
+            <!-- Sección de lista de estudiantes -->
+            <div class="students-section">
+                <h2>👨‍🎓 Lista de Estudiantes</h2>
+                
+                <!-- Filtros y controles -->
+                <div class="filters">
+                    <select id="filterCourse" onchange="filterStudents()">
+                        <option value="">Todos los cursos</option>
+                    </select>
+                    <select id="filterGrade" onchange="filterStudents()">
+                        <option value="">Todas las calificaciones</option>
+                        <option value="A">Excelente (A: 90-100)</option>
+                        <option value="B">Bueno (B: 80-89)</option>
+                        <option value="C">Regular (C: 70-79)</option>
+                        <option value="D">Deficiente (D: 0-69)</option>
+                    </select>
+                    <button class="btn" onclick="sortStudents('name')">Ordenar por Nombre</button>
+                    <button class="btn" onclick="sortStudents('grade')">Ordenar por Calificación</button>
+                    <button class="btn btn-danger" onclick="clearAllStudents()">Limpiar Todo</button>
+                </div>
+
+                <!-- Contenedor donde aparecerán los estudiantes -->
+                <div id="studentsContainer">
+                    <div class="no-students">
+                        No hay estudiantes registrados. ¡Agrega el primero!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cargar el JavaScript al final -->
+    <script src="script.js"></script>
+</body>
+</html>
